@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Osman Natanael Quintanar Luna</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --bg-dark: #0a0a0c;
+            --card-bg: #16161a;
+            --text-main: #e0e0e0;
+            --accent: #ff007a;
+            --gray-text: #a0a0a0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Estrellas rebotando --- */
+        #star-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+        }
+        .star {
+            position: absolute; font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.4);
+            will-change: transform;
+        }
+
+        /* --- Header --- */
+        header {
+            position: relative; z-index: 2;
+            height: 50vh;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            background: linear-gradient(180deg, #1a1a2e 0%, #0a0a0c 100%);
+            border-bottom: 2px solid var(--primary);
+            text-align: center; padding: 20px;
+        }
+        h1 { font-size: 2.8rem; text-transform: uppercase; letter-spacing: 2px; line-height: 1.1; }
+        .subtitle { font-family: 'Space Mono', monospace; color: var(--primary); font-size: 1.1rem; margin-top: 15px;}
+
+        /* --- Contenedores de Fotos (100% Tamaño) --- */
+        .logo-container {
+            position: relative; z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px; padding: 40px;
+            max-width: 1200px; margin: 0 auto;
+        }
+        .logo-slot {
+            height: 220px; border: 2px dashed #333;
+            border-radius: 12px; overflow: hidden;
+            background: #000; transition: 0.4s;
+        }
+        .logo-slot img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+        .logo-slot:hover { border-color: var(--primary); transform: translateY(-5px); }
+
+        /* --- Contenido Principal --- */
+        main { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; padding: 20px; }
+        
+        .controls {
+            display: flex; justify-content: center; gap: 10px;
+            margin-bottom: 40px; flex-wrap: wrap;
+        }
+        button {
+            padding: 10px 20px; border: 1px solid var(--primary);
+            border-radius: 5px; background: transparent;
+            color: var(--primary); font-weight: bold; cursor: pointer;
+            font-family: 'Space Mono', monospace; transition: 0.3s;
+        }
+        button.active-btn { background: var(--primary); color: #000; }
+        button:hover { background: var(--primary); color: #000; box-shadow: 0 0 15px var(--primary); }
+
+        .section-card {
+            background: var(--card-bg); padding: 40px;
+            border-radius: 15px; margin-bottom: 50px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            display: none; border-top: 4px solid var(--primary);
+        }
+        .section-card.active { display: block; animation: fadeIn 0.6s ease; }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        h2 { color: var(--primary); margin-bottom: 20px; font-size: 1.8rem; }
+        h3 { color: var(--accent); margin: 25px 0 10px 0; font-size: 1.3rem; }
+        p { margin-bottom: 15px; text-align: justify; }
+        ul { margin-bottom: 15px; padding-left: 20px; }
+        li { margin-bottom: 8px; color: var(--gray-text); }
+        strong { color: #fff; }
+
+        .highlight-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px; border-radius: 10px; border-left: 3px solid var(--accent);
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="star-container"></div>
+
+    <header>
+        <h1>Osman Natanael Quintanar Luna</h1>
+        <p class="subtitle">DISEÑADOR GRÁFICO | PORTAFOLIO ACADÉMICO</p>
+        <p style="max-width: 700px; font-size: 0.9rem; opacity: 0.7;">
+            Diseño creado con amor, paciencia y seguridad.
+        </p>
+    </header>
+
+    <div class="logo-container">
+        <div class="logo-slot"><img src="foto1.jpg" alt="Imagen 1"></div>
+        <div class="logo-slot"><img src="foto2.jpg" alt="Imagen 2"></div>
+        <div class="logo-slot"><img src="foto3.jpg" alt="Imagen 3"></div>
+    </div>
+
+    <main>
+        <div class="controls">
+            <button class="active-btn" onclick="showSection('so', this)">Sistemas Operativos</button>
+            <button onclick="showSection('algoritmia', this)">Algoritmia</button>
+            <button onclick="showSection('conclusion', this)">Conclusión</button>
+        </div>
+
+        <div id="so" class="section-card active">
+            <h2>2. Introducción a los Sistemas Operativos</h2>
+            <p>Los sistemas operativos constituyen el núcleo fundamental del software de cualquier dispositivo de cómputo. Su función principal es actuar como intermediario entre el hardware y el usuario, garantizando que los recursos físicos —procesador, memoria, dispositivos de entrada y salida— sean utilizados de manera eficiente y segura.</p>
+
+            <h3>2.2. Tipos de Sistemas Operativos</h3>
+            <ul>
+                <li><strong>Número de usuarios:</strong> Monousuario y multiusuario.</li>
+                <li><strong>Número de tareas:</strong> Monotarea y multitarea.</li>
+                <li><strong>Distribución de recursos:</strong> Centralizados y distribuidos.</li>
+                <li><strong>Finalidad:</strong> Propósito general, especializados o en tiempo real.</li>
+                <li><strong>Entorno:</strong> Móviles, embebidos o de escritorio.</li>
+            </ul>
+
+            <h3>2.3. Sistemas de archivos</h3>
+            <p>Es la estructura lógica que define cómo se almacenan y organizan los datos en dispositivos de memoria. Incluye jerarquías de directorios, permisos de acceso y métodos de recuperación.</p>
+
+            <h3>2.4. Importancia de la terminal</h3>
+            <p>Representa un medio de comunicación directo con el sistema operativo para ejecutar instrucciones precisas, automatizar procesos y acceder a configuraciones avanzadas.</p>
+
+            <h3>2.5. Comandos básicos</h3>
+            <p>Conjunto mínimo de instrucciones necesarias para manipular archivos, directorios y procesos de manera rápida y eficiente.</p>
+        </div>
+
+        <div id="algoritmia" class="section-card">
+            <h2>3. Algoritmia Aplicada</h2>
+            <p>Los algoritmos se caracterizan por su <strong>precisión, finitud y generalidad</strong>. Deben estar claramente definidos y tener un número limitado de pasos.</p>
+
+            <h3>3.2. Técnicas de representación algorítmica</h3>
+            <div class="highlight-box">
+                <ul>
+                    <li><strong>Narrativa:</strong> Descripción en lenguaje natural.</li>
+                    <li><strong>Diagramas de flujo:</strong> Secuencia gráfica con símbolos estandarizados.</li>
+                    <li><strong>Pseudocódigo:</strong> Mezcla de lenguaje natural y lógica de programación.</li>
+                </ul>
+            </div>
+
+            <h3>3.5. Ejemplificación de escenarios</h3>
+            <ul>
+                <li><strong>Matemáticas:</strong> Resolución de cálculos complejos.</li>
+                <li><strong>Informática:</strong> Ordenamiento y búsqueda de datos.</li>
+                <li><strong>Medicina:</strong> Clasificación de síntomas y diagnósticos.</li>
+                <li><strong>Economía:</strong> Modelado de procesos financieros.</li>
+            </ul>
+        </div>
+
+        <div id="conclusion" class="section-card">
+            <h2>Conclusión</h2>
+            <p>El estudio de los sistemas operativos y de la algoritmia aplicada constituye un pilar fundamental en la formación tecnológica.</p>
+            <p>Mientras los sistemas operativos aseguran la interacción eficiente entre usuario y máquina, la algoritmia proporciona las herramientas para diseñar soluciones lógicas. Ambos campos son indispensables para el desarrollo tecnológico actual.</p>
+        </div>
+    </main>
+
+    <script>
+        function showSection(sectionId, btn) {
+            document.querySelectorAll('.section-card').forEach(card => card.classList.remove('active'));
+            document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active-btn'));
+            document.getElementById(sectionId).classList.add('active');
+            btn.classList.add('active-btn');
+        }
+
+        const starContainer = document.getElementById('star-container');
+        const stars = [];
+        for (let i = 0; i < 40; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.textContent = '★';
+            starContainer.appendChild(star);
+            stars.push({
+                element: star,
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                speedX: (Math.random() - 0.5) * 2.5,
+                speedY: (Math.random() - 0.5) * 2.5
+            });
+        }
+
+        function animateStars() {
+            stars.forEach(s => {
+                s.x += s.speedX; s.y += s.speedY;
+                if (s.x > window.innerWidth || s.x < 0) s.speedX *= -1;
+                if (s.y > window.innerHeight || s.y < 0) s.speedY *= -1;
+                s.element.style.transform = `translate(${s.x}px, ${s.y}px)`;
+            });
+            requestAnimationFrame(animateStars);
+        }
+        animateStars();
+    </script>
+</body>
+</html>
